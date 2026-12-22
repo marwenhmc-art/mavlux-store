@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAVLUX STORE — خاتم التسبيح الذكي</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --soft: #fafbfc;
+      --txt: #181c24;
+      --muted: #5c6575;
+      --accent: #b5892e;
+      --accent-soft: #f6efe0;
+      --line: #e3e7ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
+    }
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 18px;
+      color: var(--txt);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--txt); }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 64px; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #8c6517;
+      border: 1px solid #ead8ad;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 22px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(24, 28, 36, 0.04);
+    }
+    .hero h1 { margin: 12px 0 10px; font-size: 30px; line-height: 1.3; }
+    .lead { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+    .price-box {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--txt);
+      margin-bottom: 18px;
+    }
+    .price-box span.amount { color: var(--accent); }
+    .price-note { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.94; }
+    .hero-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .section-title { margin: 30px 0 12px; font-size: 21px; }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .spec-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(24, 28, 36, 0.03);
+    }
+    .spec-card h3 { margin: 0 0 6px; font-size: 16px; color: #8c6517; }
+    .spec-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(24, 28, 36, 0.03);
+    }
+    .shot img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .shot p { margin: 0; padding: 12px 14px; font-size: 14px; color: var(--txt); }
+
+    .order-card {
+      margin-top: 30px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(24, 28, 36, 0.04);
+    }
+    .order-card h2 { margin: 0 0 6px; font-size: 22px; }
+    .order-sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 6px; color: var(--txt); }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--txt);
+      font-size: 15px;
+    }
+    input:focus, select:focus {
+      outline: 2px solid #e3cfa0;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .summary {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .summary div { display: flex; justify-content: space-between; margin: 6px 0; }
+    .total {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--txt);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    .total strong { color: #8c6517; }
+    .submit-btn { width: 100%; margin-top: 16px; font-size: 16px; }
+    .status { margin-top: 12px; font-size: 14px; font-weight: 600; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 32px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 780px) {
+      .hero, .specs-grid, .gallery, .grid-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 25px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>MAVLUX STORE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#specs">الخصائص</a>
+        <a href="#gallery">الصور</a>
+        <a href="#order-form">الطلب</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">الدفع عند الاستلام • 58 ولاية</span>
+        <h1>خاتم التسبيح الذكي بشاشة رقمية وتنبيهات الصلاة</h1>
+        <p class="lead">تصميم هادئ ومريح للّبس اليومي يجمع بين عدّاد التسبيح الواضح، تنبيهات الصلاة، مقاومة الماء أثناء الوضوء، وعلبة مع كابل شحن.</p>
+        <div class="price-box">
+          <span class="amount">3,800 دج</span>
+          <span class="price-note">+ التوصيل حسب الولاية</span>
+        </div>
+        <a class="btn" href="#order-form">اطلب الآن</a>
+      </div>
+      <img class="hero-img" src="ring-hero.jpg" alt="MAVLUX STORE خاتم التسبيح الذكي" />
+    </section>
+
+    <h2 id="specs" class="section-title">أهم الخصائص والمميزات</h2>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <h3>تذكير ومواقيت الصلاة</h3>
+        <p>يساعدك على متابعة الصلوات الخمس وتنبيهك بالأوقات المهمة بوضوح ضمن روتينك اليومي.</p>
+      </div>
+      <div class="spec-card">
+        <h3>عدّاد تسبيح رقمي</h3>
+        <p>شاشة رقمية سهلة القراءة لحساب الذكر اليومي والوصول إلى الأعداد المعتادة بسرعة وراحة.</p>
+      </div>
+      <div class="spec-card">
+        <h3>مقاومة للماء أثناء الوضوء</h3>
+        <p>مناسب للوضوء وغسل اليدين والاستعمال اليومي المعتاد، مع تجنّب الغمر الطويل أو الماء الساخن جداً.</p>
+      </div>
+      <div class="spec-card">
+        <h3>مقاس مريح ومحتويات العلبة</h3>
+        <p>خفيف في الإصبع للّبس الطويل، ويأتي في علبة مرتبة مرفقة بكابل الشحن الخاص به.</p>
+      </div>
+    </div>
+
+    <section id="gallery" class="gallery" aria-label="صور المنتج">
+      <div class="shot">
+        <img src="ring-maghrib.jpg" alt="الخاتم في اليد مع توقيت المغرب" />
+        <p>مقاس مريح وشاشة واضحة في اللبس ومتابعة الصلاة</p>
+      </div>
+      <div class="shot">
+        <img src="ring-water.jpg" alt="اختبار مقاومة الماء" />
+        <p>مقاوم للماء أثناء الوضوء والاستعمال اليومي</p>
+      </div>
+      <div class="shot">
+        <img src="ring-box.jpg" alt="العلبة والكابل" />
+        <p>علبة حفظ أنيقة مع كابل الشحن</p>
+      </div>
+    </section>
+
+    <section id="order-form" class="order-card">
+      <h2>إتمام الطلبية — الدفع عند الاستلام</h2>
+      <p class="order-sub">أدخل معلوماتك وسيتصل بك فريق MAVLUX STORE لتأكيد التوصيل إلى ولايتك.</p>
+      <form id="codForm">
+        <div class="grid-2">
+          <div>
+            <label for="firstName">الاسم</label>
+            <input id="firstName" name="firstName" required placeholder="مثال: أمين" />
+          </div>
+          <div>
+            <label for="lastName">اللقب</label>
+            <input id="lastName" name="lastName" required placeholder="مثال: بن علي" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="phone">رقم الهاتف</label>
+            <input id="phone" name="phone" type="tel" required placeholder="07••••••••" />
+          </div>
+          <div>
+            <label for="wilaya">الولاية</label>
+            <select id="wilaya" name="wilaya" required></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="deliveryType">نوع التوصيل</label>
+            <select id="deliveryType" name="deliveryType" required>
+              <option value="office">مكتب توصيل</option>
+              <option value="domicile">توصيل للمنزل</option>
+            </select>
+          </div>
+          <div>
+            <label for="qty">الكمية</label>
+            <select id="qty" name="qty">
+              <option value="1">1 خاتم</option>
+              <option value="2">2 خواتم</option>
+              <option value="3">3 خواتم</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="address">البلدية / العنوان</label>
+          <input id="address" name="address" required placeholder="الحي أو البلدية" />
+        </div>
+
+        <div class="summary">
+          <div><span>سعر المنتجات</span><strong id="itemsTotal">3,800 دج</strong></div>
+          <div><span>سعر التوصيل</span><strong id="shippingCost">0 دج</strong></div>
+          <div class="total"><span>المجموع الكلي</span><strong id="grandTotal">3,800 دج</strong></div>
+        </div>
+
+        <button id="submitBtn" class="btn submit-btn" type="submit">تأكيد الطلبية</button>
+        <div id="statusMsg" class="status"></div>
+      </form>
+    </section>
+
+    <footer>MAVLUX STORE • الدفع عند الاستلام • 58 ولاية</footer>
+  </main>
+
+  <script>
+    const UNIT_PRICE = 3800;
+    const TELEGRAM_BOT_TOKEN = "8525161499:AAEyGUBZ5K-jQRTITqWvlx3nwqRpEDyPckE";
+    const TELEGRAM_CHAT_ID = "-5145603211";
+
+    // [المنزل (domicile)، المكتب (stop desk)] حسب جدول HH Delivery
+    const TARIFS = {
+      "01 - أدرار": [1150, 550], "02 - الشلف": [750, 400], "03 - الأغواط": [750, 400],
+      "04 - أم البواقي": [700, 400], "05 - باتنة": [700, 400], "06 - بجاية": [600, 400],
+      "07 - بسكرة": [600, 400], "08 - بشار": [1050, 500], "09 - البليدة": [700, 400],
+      "10 - البويرة": [550, 400], "11 - تمنراست": [1200, 600], "12 - تبسة": [750, 400],
+      "13 - تلمسان": [900, 450], "14 - تيارت": [750, 400], "15 - تيزي وزو": [700, 400],
+      "16 - الجزائر": [700, 400], "17 - الجلفة": [700, 400], "18 - جيجل": [700, 400],
+      "19 - سطيف": [700, 400], "20 - سعيدة": [900, 450], "21 - سكيكدة": [700, 400],
+      "22 - سيدي بلعباس": [900, 450], "23 - عنابة": [750, 400], "24 - قالمة": [700, 400],
+      "25 - قسنطينة": [600, 400], "26 - المدية": [700, 400], "27 - مستغانم": [850, 450],
+      "28 - المسيلة": [850, 450], "29 - معسكر": [850, 450], "30 - ورقلة": [850, 450],
+      "31 - وهران": [850, 450], "32 - البيض": [850, 450], "33 - إليزي": [1200, 600],
+      "34 - برج بوعريريج": [550, 400], "35 - بومرداس": [600, 400], "36 - الطارف": [750, 400],
+      "37 - تندوف": [1200, 600], "38 - تيسمسيلت": [750, 400], "39 - الوادي": [800, 450],
+      "40 - خنشلة": [750, 400], "41 - سوق أهراس": [750, 400], "42 - تيبازة": [700, 400],
+      "43 - ميلة": [600, 400], "44 - عين الدفلى": [750, 400], "45 - النعامة": [1000, 500],
+      "46 - عين تموشنت": [900, 450], "47 - غرداية": [850, 450], "48 - غليزان": [800, 450],
+      "49 - تيميمون": [1150, 550], "50 - برج باجي مختار": [1300, 600], "51 - أولاد جلال": [700, 400],
+      "52 - بني عباس": [1150, 550], "53 - إن صالح": [1150, 550], "54 - إن قزام": [1300, 600],
+      "55 - تقرت": [800, 450], "56 - جانت": [1200, 600], "57 - المغير": [750, 400],
+      "58 - المنيعة": [1000, 500]
+    };
+
+    const wilayaSelect = document.getElementById("wilaya");
+    const deliverySelect = document.getElementById("deliveryType");
+    const qtySelect = document.getElementById("qty");
+
+    Object.keys(TARIFS).forEach((w) => {
+      const opt = document.createElement("option");
+      opt.value = w;
+      opt.textContent = w;
+      wilayaSelect.appendChild(opt);
+    });
+    wilayaSelect.value = "34 - برج بوعريريج";
+
+    function fmt(n) { return n.toLocaleString("en-US") + " دج"; }
+
+    function updateSummary() {
+      const qty = Number(qtySelect.value || 1);
+      const tarif = TARIFS[wilayaSelect.value] || [550, 400];
+      const ship = deliverySelect.value === "office" ? tarif[1] : tarif[0];
+      const items = UNIT_PRICE * qty;
+      document.getElementById("itemsTotal").textContent = fmt(items);
+      document.getElementById("shippingCost").textContent = fmt(ship);
+      document.getElementById("grandTotal").textContent = fmt(items + ship);
+      return { qty, ship, items, total: items + ship };
+    }
+
+    wilayaSelect.addEventListener("change", updateSummary);
+    deliverySelect.addEventListener("change", updateSummary);
+    qtySelect.addEventListener("change", updateSummary);
+    updateSummary();
+
+    const form = document.getElementById("codForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const s = updateSummary();
+      const data = {
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        wilaya: wilayaSelect.value,
+        type: deliverySelect.value === "office" ? "مكتب توصيل" : "توصيل للمنزل",
+        address: document.getElementById("address").value.trim(),
+        qty: s.qty,
+        total: s.total
+      };
+
+      const text =
+        `طلبية جديدة — MAVLUX STORE\n` +
+        `الاسم: ${data.firstName}\n` +
+        `اللقب: ${data.lastName}\n` +
+        `الهاتف: ${data.phone}\n` +
+        `الولاية: ${data.wilaya}\n` +
+        `التوصيل: ${data.type}\n` +
+        `العنوان: ${data.address}\n` +
+        `الكمية: ${data.qty}\n` +
+        `المجموع: ${fmt(data.total)}`;
+
+      submitBtn.disabled = true;
+      statusMsg.textContent = "جاري إرسال الطلبية...";
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+        });
+        if (!res.ok) throw new Error("Telegram error");
+        statusMsg.textContent = "تم تسجيل طلبيتك بنجاح، سنتصل بك قريباً.";
+        form.reset();
+        wilayaSelect.value = "34 - برج بوعريريج";
+        updateSummary();
+      } catch (err) {
+        statusMsg.textContent = "تعذر الإرسال حالياً، يرجى المحاولة مرة أخرى.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
